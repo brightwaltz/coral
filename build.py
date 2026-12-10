@@ -133,7 +133,7 @@ def growth_block():
   </fieldset>
   <p class="chart-hint">グラフに触れるかマウスを置くと、その月の値が出ます。キーボードでは、グラフを選んで ← → キーで月を動かせます。</p>
   <div class="chart"><div class="tip" hidden aria-live="polite"></div></div>
-  <p class="source">部員が毎月、{g['count']} 株を 1 株ずつ量った記録の種ごとの平均。出典：サンゴ研究部の部員による発表（日本サンゴ礁学会 第28回大会、2025年）。</p>
+  <p class="source">部員が毎月、{g['count']} 株を 1 株ずつ量った記録の種ごとの平均。出典：{g['cite']['authors']}、{g['cite']['venue']}、{g['cite']['year']}年。</p>
   <details class="table">
     <summary>表で見る（単位 g）</summary>
     <div class="table-scroll" tabindex="0" role="region" aria-label="種ごとの平均重量の表（横に送れます）"><table>
@@ -167,12 +167,22 @@ def pubs_block():
             + "".join(out) + f'<h3>論文</h3><ul class="papers">{papers}</ul></div>')
 
 
+def new_tab(url, lang="ja"):
+    """open_in_new_tab にある URL なら、新しいタブで開く属性と、そのことを知らせる印を返す（WCAG 技法 G201）。"""
+    if url not in DATA.get("open_in_new_tab", []):
+        return "", ""
+    note = " (opens in a new tab)" if lang == "en" else "（新しいタブで開きます）"
+    return (' target="_blank" rel="noopener"',
+            f'<span class="newtab" aria-hidden="true">↗</span><span class="vh">{note}</span>')
+
+
 def people_block(lang="ja"):
     en = lang == "en"
     cards = []
     for t in DATA["teachers"]:
         links = "".join(
-            f'<li><a href="{e(l["url"])}">{e(l["label_en"] if en else l["label"])}</a></li>'
+            f'<li><a href="{e(l["url"])}"{new_tab(l["url"], lang)[0]}>'
+            f'{e(l["label_en"] if en else l["label"])}{new_tab(l["url"], lang)[1]}</a></li>'
             for l in t["links"])
         name = (f'<h3 lang="en">{e(t["latin"])}</h3>' if en else
                 f'<h3>{e(t["name"])}<span class="latin" lang="en">{e(t["latin"])}</span></h3>')
@@ -193,11 +203,13 @@ def links_block(lang="ja"):
     en = lang == "en"
     groups = []
     for g in DATA["links"]:
-        items = "".join(
-            f'<li><a href="{e(i["url"])}"><span>{e(i["label_en"] if en else i["label"])}</span>'
-            f'<span>{e(i["url"].split("://", 1)[1].rstrip("/"))}</span></a></li>'
-            for i in g["items"])
-        groups.append(f'<div><h3>{e(g["group_en"] if en else g["group"])}</h3><ul>{items}</ul></div>')
+        items = []
+        for i in g["items"]:
+            attrs, mark = new_tab(i["url"], lang)
+            host = i["url"].split("://", 1)[1].rstrip("/")
+            items.append(f'<li><a href="{e(i["url"])}"{attrs}><span>{e(i["label_en"] if en else i["label"])}{mark}</span>'
+                         f'<span>{e(host)}</span></a></li>')
+        groups.append(f'<div><h3>{e(g["group_en"] if en else g["group"])}</h3><ul>{"".join(items)}</ul></div>')
     return f'<div class="linkset">{"".join(groups)}</div>'
 
 

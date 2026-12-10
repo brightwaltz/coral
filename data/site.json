@@ -2,7 +2,7 @@
   "_note": "サイトの中身。発表を足すときは publications に 1 件足し、python3 build.py を実行する。中学生の名前は書かない（著者は「サンゴ研究部の部員」とだけ書く）。",
   "updated": "2026-12-10",
   "growth": {
-    "_source": "サンゴ研究部の部員による発表（日本サンゴ礁学会 第28回大会、2025年）のポスターの表。単位は g。",
+    "_source": "玉川学園中学部 サンゴ研究部「サンゴ研究部が挑む青い未来へのMISSION」（日本サンゴ礁学会 第28回大会、2025年）のポスターの表。単位は g。中学生の名前は出さないので、著者は部の名前で書く。",
     "months": [
       "2月",
       "3月",
@@ -97,7 +97,12 @@
           9.8
         ]
       }
-    ]
+    ],
+    "cite": {
+      "authors": "玉川学園中学部 サンゴ研究部",
+      "venue": "日本サンゴ礁学会 第28回大会",
+      "year": 2025
+    }
   },
   "publications": [
     {
@@ -210,6 +215,17 @@
   ],
   "links": [
     {
+      "group": "玉川大学学術研究所 K-16一貫教育研究センター",
+      "group_en": "K-16 Center for Integrated Education Research, Tamagawa University Research Institute",
+      "items": [
+        {
+          "label": "サンゴ研究部門（センターの紹介ページ）",
+          "label_en": "Coral Research Division (center page, in Japanese)",
+          "url": "https://www.tamagawa.jp/research/academic/center/observatory/"
+        }
+      ]
+    },
+    {
       "group": "玉川学園中学部 サンゴ研究部",
       "group_en": "Tamagawa Gakuen Coral Research Club",
       "items": [
@@ -246,5 +262,9 @@
         }
       ]
     }
+  ],
+  "open_in_new_tab": [
+    "https://brightwaltz.github.io/shibakenlab/",
+    "https://brightwaltz.github.io/portfolio/"
   ]
 }
