@@ -1,0 +1,74 @@
+{
+  "_note": "サイトの中身。発表を足すときは publications に 1 件足し、python3 build.py を実行する。中学生の名前は書かない（著者は「サンゴ研究部の部員」とだけ書く）。",
+  "updated": "2026-12-10",
+  "growth": {
+    "_source": "サンゴ研究部の部員による発表（日本サンゴ礁学会 第28回大会、2025年）のポスターの表。単位は g。",
+    "months": ["2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月"],
+    "count": 162,
+    "default": "suginoki",
+    "series": [
+      {"id": "shouga", "name": "ショウガサンゴ", "short": "ショウガ", "values": [9.68, 12.47, 13.28, 13.59, 14.91, 15.62, 16.08, 16.91, 18.39]},
+      {"id": "kushihada", "name": "クシハダミドリイシ", "short": "クシハダ", "values": [18.01, 21.43, 22.27, 22.54, 23.84, 25.20, 25.59, 29.22, 29.80]},
+      {"id": "oyayubi", "name": "オヤユビミドリイシ", "short": "オヤユビ", "values": [7.43, 9.81, 11.93, 14.46, 17.88, 21.73, 26.69, 34.01, 33.90]},
+      {"id": "suginoki", "name": "スギノキミドリイシ", "short": "スギノキ", "values": [2.22, 5.51, 7.14, 8.81, 13.01, 16.38, 23.87, 31.62, 35.98]},
+      {"id": "suge", "name": "スゲミドリイシ", "short": "スゲ", "values": [2.68, 5.27, 5.53, 6.10, 7.11, 7.67, 8.06, 8.82, 9.80]}
+    ]
+  },
+  "publications": [
+    {
+      "year": 2026,
+      "theme": "grow",
+      "title": "スギノキミドリイシの水槽養殖における最適な断片サイズの検討",
+      "authors": "玉川学園中学部 サンゴ研究部",
+      "venue": "日本サンゴ礁学会 第29回大会（2026年11月、喜界島）"
+    },
+    {
+      "year": 2026,
+      "theme": "read",
+      "title": "多国語論文を題材とした学びの実践",
+      "authors": "サンゴ研究部の部員, 徳永 瑞樹, ソン ケビン, 市川 信, 柴田 健一",
+      "venue": "日本サンゴ礁学会 第29回大会（2026年11月、喜界島）"
+    },
+    {
+      "year": 2026,
+      "theme": "grow",
+      "title": "3Dモデルを活用したサンゴ観察支援システムの構築",
+      "authors": "中村 心, ソン ケビン, 市川 信, 柴田 健一",
+      "venue": "日本サンゴ礁学会 第29回大会（2026年11月、喜界島）"
+    },
+    {
+      "year": 2026,
+      "theme": "identify",
+      "title": "Coral reef conservation and science education through a school–university partnership: hands-on aquaculture, AI-based species identification, and digital learning support",
+      "authors": "Kenichi Shibata, Takuma Ishikawa, Mizuki Tokunaga, Kevin Song, Makoto Ichikawa",
+      "venue": "台湾サンゴ礁国際会議 TISCR 2026（2026年6月、高雄）",
+      "venue_en": "TISCR 2026 (June 2026, Kaohsiung, Taiwan)",
+      "lang": "en"
+    },
+    {
+      "year": 2025,
+      "theme": "read",
+      "title": "サンゴ研究論文を題材とした学びの実践",
+      "authors": "サンゴ研究部の部員, 徳永 瑞樹, 柴田 健一, 市川 信",
+      "venue": "日本サンゴ礁学会 第28回大会（2025年11月、名護）"
+    },
+    {
+      "year": 2025,
+      "theme": "identify",
+      "title": "サンゴ育成支援のための判断根拠可視化による学習支援システムの提案",
+      "authors": "石川 琢磨, 徳永 瑞樹, 柴田 健一",
+      "venue": "日本サンゴ礁学会 第28回大会（2025年11月、名護）"
+    },
+    {
+      "year": 2025,
+      "theme": "grow",
+      "title": "サンゴ研究部が挑む青い未来へのMISSION",
+      "authors": "玉川学園中学部 サンゴ研究部",
+      "venue": "日本サンゴ礁学会 第28回大会（2025年11月、名護）"
+    }
+  ],
+  "papers": [
+    {"status": "投稿中", "text": "玉川大学学術研究所の紀要に、共同研究の論文 1 編を投稿しています。"},
+    {"status": "準備中", "text": "日本サンゴ礁学会誌に、中学生が筆頭著者の短報を準備しています。"}
+  ]
+}
