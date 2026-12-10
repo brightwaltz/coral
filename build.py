@@ -41,6 +41,7 @@ def head(title, desc, lang="ja"):
 def header(current, lang="ja"):
     if lang == "en":
         items = [("index.html", "日本語"), ("en.html", "English")]
+        home = "en.html"
         brand = ("Coral research partnership",
                  "Tamagawa Gakuen Coral Research Club × Shibata Lab, Tamagawa University")
         skip = "Skip to content"
@@ -49,16 +50,24 @@ def header(current, lang="ja"):
                  ("index.html#people", "教員"), ("index.html#links", "リンク"),
                  ("index.html#news", "お知らせ"), ("en.html", "English")]
         brand = ("サンゴの共同研究", "玉川学園中学部 サンゴ研究部 × 玉川大学 柴田研究室")
+        home = "index.html"
         skip = "本文へ"
+        if current == "index.html":
+            # 同じページの中ではページ内リンクにする（/coral/ から開いたときに読み直さない）
+            items = [(h.replace("index.html#", "#"), t) for h, t in items]
     cur = ' aria-current="page"'
+    # 言語の切り替えリンクには、その言語を示す（WCAG 3.1.2）
+    langs = {"en.html": "en", "index.html": "ja"}
     lis = "".join(
-        f'<li><a href="{h}"{cur if h == current else ""}>{e(t)}</a></li>'
+        f'<li><a href="{h}"{cur if h == current else ""}'
+        + (f' lang="{langs[h]}" hreflang="{langs[h]}"' if h in langs and langs[h] != lang else "")
+        + f'>{e(t)}</a></li>'
         for h, t in items)
     return f"""<body>
 <a class="skip" href="#main">{skip}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">{e(brand[0])}<small>{e(brand[1])}</small></a>
+    <a class="brand" href="{home}">{e(brand[0])}<small>{e(brand[1])}</small></a>
     <nav class="site-nav" aria-label="{'Site' if lang == 'en' else 'サイト内'}"><ul>{lis}</ul></nav>
   </div>
 </header>
@@ -103,9 +112,11 @@ def hero(alt):
 def growth_block():
     g = DATA["growth"]
     payload = {k: g[k] for k in ("months", "default", "series")}
+    # 狭い画面では略称だけを見せ、残りは読み上げ用に残す（見える名前が読み上げの名前の先頭になる。WCAG 2.5.3）
+    assert all(s["name"].startswith(s["short"]) for s in g["series"])
     buttons = "".join(
-        f'<button type="button" data-id="{s["id"]}" aria-label="{e(s["name"])}" aria-pressed="{str(s["id"] == g["default"]).lower()}">'
-        f'<span class="l">{e(s["name"])}</span><span class="s">{e(s["short"])}</span></button>'
+        f'<button type="button" data-id="{s["id"]}" aria-pressed="{str(s["id"] == g["default"]).lower()}">'
+        f'{e(s["short"])}<span class="rest">{e(s["name"][len(s["short"]):])}</span></button>'
         for s in g["series"])
     rows = "".join(
         "<tr><th scope=\"row\">" + e(s["name"]) + "</th>"
@@ -120,11 +131,12 @@ def growth_block():
     <legend>強調する種</legend>
     {buttons}
   </fieldset>
-  <div class="chart"><div class="tip" hidden></div></div>
+  <p class="chart-hint">グラフに触れるかマウスを置くと、その月の値が出ます。キーボードでは、グラフを選んで ← → キーで月を動かせます。</p>
+  <div class="chart"><div class="tip" hidden aria-live="polite"></div></div>
   <p class="source">部員が毎月、{g['count']} 株を 1 株ずつ量った記録の種ごとの平均。出典：サンゴ研究部の部員による発表（日本サンゴ礁学会 第28回大会、2025年）。</p>
   <details class="table">
     <summary>表で見る（単位 g）</summary>
-    <div class="table-scroll"><table>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="種ごとの平均重量の表（横に送れます）"><table>
       <thead><tr><th scope="col">種</th>{ths}</tr></thead>
       <tbody>{rows}</tbody>
     </table></div>

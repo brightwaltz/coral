@@ -1,6 +1,6 @@
 /* サンゴの共同研究 サイト
    常に明るい表示（OS の暗い設定でも明るいまま）。
-   箱と枠は使わず、余白と細い線で区切る。色は文字の濃淡と、グラフの強調の青だけ。
+   角丸の箱は使わず、余白と細い線で区切る（枠は吹き出しと画面の写しだけ）。色は文字の濃淡と、グラフの強調の青だけ。
    グラフの色（#2F5DA8 と #858E9C）は dataviz の検査器で白地に対して確かめた。 */
 
 :root {
@@ -26,6 +26,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font); font-size: 1.0625rem; line-height: 1.9;
+  line-break: strict; /* 小書きの仮名・長音を行頭に置かない（JLREQ の行頭禁則） */
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
@@ -57,6 +58,11 @@ a:hover { text-decoration-thickness: 2px; }
   letter-spacing: 0.01em; word-break: keep-all; overflow-wrap: anywhere;
 }
 .lead { margin: 0.2rem 0 0; color: var(--ink); }
+/* 1 行は日本語 40 字・英語 80 字まで（WCAG 1.4.8） */
+main p { max-inline-size: 40em; }
+/* 最後の行に 1 字だけ残さない（短い行は均等に、段落は末尾を整える） */
+h1, h2, h3, h4, .brand small, figcaption, .person .org, .person .role { text-wrap: balance; }
+main p, main li { text-wrap: pretty; }
 .photo-note { font-size: 0.78rem; color: var(--ink2); margin: 1rem 0 0; }
 
 /* 節：見出しを左の欄に、本文を右に */
@@ -64,10 +70,10 @@ a:hover { text-decoration-thickness: 2px; }
 .sec.tint { background: var(--bg2); border-block-start: 0; }
 .sec-grid { display: grid; gap: 0.5rem 3rem; grid-template-columns: minmax(0, 1fr); }
 @media (width >= 58rem) { .sec-grid { grid-template-columns: var(--side) minmax(0, 1fr); } }
-.sec h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.5; font-weight: 700; letter-spacing: 0.02em; }
+.sec h2 { overflow-wrap: anywhere; hyphens: auto; margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.5; font-weight: 700; letter-spacing: 0.02em; }
 @media (width >= 58rem) { .sec-grid > h2 { position: sticky; top: 1.5rem; align-self: start; font-size: 1.15rem; } }
 .sec-body { container-type: inline-size; min-inline-size: 0; }
-.note { color: var(--ink2); font-size: 0.9rem; margin: 0 0 1.5rem; max-width: 42em; }
+.note { color: var(--ink2); font-size: 0.9rem; margin: 0 0 1.5rem; }
 
 /* グラフ */
 .chart-block h3 { margin: 0; font-size: 1.15rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
@@ -81,9 +87,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .picker button:hover { color: var(--ink); text-decoration-color: var(--line); }
 .picker button[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration-color: var(--mark); }
-.picker .s { display: none; }
-@media (width < 36rem) { .picker .l { display: none; } .picker .s { display: inline; } .picker legend { float: none; inline-size: 100%; } }
+@media (width < 36rem) {
+  .picker legend { float: none; inline-size: 100%; }
+  .picker .rest { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
+.chart-hint { font-size: 0.82rem; color: var(--ink2); margin: 0 0 0.4rem; line-height: 1.7; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
 .chart .grid line { stroke: var(--grid); stroke-width: 1; }
@@ -97,7 +106,7 @@ a:hover { text-decoration-thickness: 2px; }
 .chart .hot circle { stroke: var(--bg); stroke-width: 2; }
 .tip {
   position: absolute; pointer-events: none; z-index: 2; background: var(--bg); color: var(--ink);
-  border: 1px solid var(--line); padding: 0.5rem 0.75rem; font-size: 0.82rem; line-height: 1.5; min-width: 11rem;
+  border: 1px solid var(--line); padding: 0.5rem 0.75rem; font-size: 0.82rem; line-height: 1.5; min-width: min(11rem, 100%);
   box-shadow: 0 2px 10px rgb(23 25 30 / 0.08);
 }
 .tip[hidden] { display: none; }
@@ -116,6 +125,8 @@ details.table summary { cursor: pointer; color: var(--link); }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 0.5rem; }
 th, td { padding: 0.3rem 0.6rem; border-block-end: 1px solid var(--line); text-align: end; white-space: nowrap; }
 th:first-child, td:first-child { text-align: start; }
+/* 横に送っても種の名前が見えるように、行の見出しを左に留める */
+tbody th, thead th:first-child { position: sticky; inset-inline-start: 0; background: var(--bg); }
 thead th { color: var(--ink2); font-weight: 600; }
 
 /* 研究のテーマ */
@@ -174,7 +185,7 @@ figcaption { font-size: 0.82rem; color: var(--ink2); margin-top: 0.45rem; line-h
 
 /* お知らせ */
 .news h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
-.news p { margin: 0 0 0.5rem; max-width: 42em; }
+.news p { margin: 0 0 0.5rem; }
 
 /* シンポジウム（手元の版だけ） */
 .dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0 0 1.5rem; }
@@ -187,6 +198,12 @@ figcaption { font-size: 0.82rem; color: var(--ink2); margin-top: 0.45rem; line-h
 .site-footer p { margin: 0.15rem 0; }
 
 @media (forced-colors: active) {
+  /* SVG の fill は強制色で置き換わらないので、システムの色を指定する */
+  .chart .axis text, .chart .endlabel { fill: CanvasText; }
+  .chart .endlabel.on { fill: Highlight; }
+  .chart .series path { stroke: GrayText; }
+  .tip li i { background: CanvasText; }
+  .tip li.on i { background: Highlight; }
   .chart .series.on path { stroke: Highlight; }
   .picker button[aria-pressed="true"] { text-decoration-color: Highlight; }
 }

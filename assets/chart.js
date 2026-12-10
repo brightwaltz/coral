@@ -27,7 +27,7 @@
   let svg, geo, hover = -1;
 
   function draw() {
-    const W = Math.max(300, Math.round(svgWrap.clientWidth));
+    const W = Math.max(200, Math.round(svgWrap.clientWidth)); // 下限を本文の幅より小さくし、狭い画面で縮めて描かない
     const narrow = W < 560;
     const H = narrow ? 290 : 310;
     const m = { top: 14, right: narrow ? 78 : 170, bottom: 30, left: 42 };
@@ -97,7 +97,11 @@
 
     svg.addEventListener("pointermove", onMove);
     svg.addEventListener("pointerdown", onMove);
-    svg.addEventListener("pointerleave", () => show(-1));
+    svg.addEventListener("click", onMove); // pointer を送らない環境で触れたときの受け口
+    // 指を離すと pointerleave が来るので、消すのはマウスが出たときだけ
+    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") show(-1); });
+    // 縦にスワイプしてページが動き始めたら消す
+    svg.addEventListener("pointercancel", () => show(-1));
     svg.addEventListener("keydown", onKey);
     svg.addEventListener("blur", () => show(-1));
     if (hover >= 0) show(hover);
@@ -193,11 +197,17 @@
   }
 
   buttons.forEach((b) => b.addEventListener("click", () => select(b.dataset.id)));
+  // グラフの外を押したら消す（触れて出した吹き出しを閉じる手段）
+  // 押した点の丸は描き直しで作り直されるので、押した時点の経路で判定する
+  const outside = (ev) => { if (svg && !ev.composedPath().includes(svg)) show(-1); };
+  document.addEventListener("pointerdown", outside);
+  document.addEventListener("click", outside);
   let lastW = 0;
-  new ResizeObserver(() => {
+  // 描き直しを次のコマに回し、ResizeObserver の中で大きさを変えない
+  new ResizeObserver(() => requestAnimationFrame(() => {
     const w = Math.round(svgWrap.clientWidth);
     if (w !== lastW) { lastW = w; draw(); }
-  }).observe(svgWrap);
+  })).observe(svgWrap);
   root.classList.add("ready");
   select(current);
 })();
