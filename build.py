@@ -25,7 +25,7 @@ def head(title, desc, lang="ja"):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -43,13 +43,12 @@ def header(current, lang="ja"):
         items = [("index.html", "日本語"), ("en.html", "English")]
         brand = ("Coral research partnership",
                  "Tamagawa Gakuen Coral Research Club × Shibata Lab, Tamagawa University")
-        proto = "Prototype (December 2026). Content and layout may change."
         skip = "Skip to content"
     else:
-        items = [("index.html#research", "研究"), ("index.html#publications", "発表と論文"),
-                 ("index.html#team", "体制"), ("index.html#news", "お知らせ"), ("en.html", "English")]
+        items = [("index.html#research", "研究"), ("index.html#publications", "発表"),
+                 ("index.html#people", "教員"), ("index.html#links", "リンク"),
+                 ("index.html#news", "お知らせ"), ("en.html", "English")]
         brand = ("サンゴの共同研究", "玉川学園中学部 サンゴ研究部 × 玉川大学 柴田研究室")
-        proto = "試作版です（2026年12月）。内容と見た目は変わることがあります。"
         skip = "本文へ"
     cur = ' aria-current="page"'
     lis = "".join(
@@ -63,7 +62,6 @@ def header(current, lang="ja"):
     <nav class="site-nav" aria-label="{'Site' if lang == 'en' else 'サイト内'}"><ul>{lis}</ul></nav>
   </div>
 </header>
-<div class="proto"><div class="wrap"><p>{e(proto)}</p></div></div>
 """
 
 
@@ -71,18 +69,35 @@ def footer(lang="ja"):
     if lang == "en":
         return f"""<footer class="site-footer"><div class="wrap">
 <p>Tamagawa Gakuen Junior High School Coral Research Club / Service Informatics Laboratory (Shibata Lab), Faculty of Engineering, Tamagawa University</p>
-<p><a href="{LAB_URL}">Shibata Lab website</a> · Updated {DATA['updated']}</p>
+<p>Prototype (December 2026). Content and layout may change. Updated {DATA['updated']}</p>
 </div></footer>
 </body>
 </html>
 """
     return f"""<footer class="site-footer"><div class="wrap">
 <p>玉川学園中学部 サンゴ研究部 ／ 玉川大学 工学部 ソフトウェアサイエンス学科 サービス情報学研究室（柴田研究室）</p>
-<p>お問い合わせは<a href="{LAB_URL}">柴田研究室のサイト</a>から。更新 {DATA['updated']}</p>
+<p>お問い合わせは<a href="{LAB_URL}">柴田研究室のサイト</a>から。</p>
+<p>試作版です（2026年12月）。内容と見た目は変わることがあります。更新 {DATA['updated']}</p>
 </div></footer>
 </body>
 </html>
 """
+
+
+def section(sid, title, body, tint=False, lang=None):
+    cls = "sec tint" if tint else "sec"
+    return f"""<section id="{sid}" class="{cls}" aria-labelledby="h-{sid}"><div class="wrap sec-grid">
+  <h2 id="h-{sid}">{title}</h2>
+  <div class="sec-body">
+{body}
+  </div>
+</div></section>
+"""
+
+
+def hero(alt):
+    return (f'<figure class="hero-photo"><img src="img/aquarium.jpg" alt="{e(alt)}" '
+            f'width="1600" height="578" fetchpriority="high"></figure>\n')
 
 
 def growth_block():
@@ -98,11 +113,11 @@ def growth_block():
         for s in g["series"])
     ths = "".join(f'<th scope="col">{e(m)}</th>' for m in g["months"])
     d = next(s for s in g["series"] if s["id"] == g["default"])
-    return f"""<div class="chart-card" data-chart>
-  <h2>水槽で育てている<wbr>サンゴ 5 種の<wbr>平均重量<wbr>（2025年2月〜10月）</h2>
+    return f"""<div class="chart-block" data-chart>
+  <h3>水槽で育てている<wbr>サンゴ 5 種の<wbr>平均重量<wbr>（2025年2月〜10月）</h3>
   <p class="chart-sub" data-sub><strong>{e(d['name'])}</strong>の平均重量は、2月の <strong>{d['values'][0]:.1f}&nbsp;g</strong> から 10月の <strong>{d['values'][-1]:.1f}&nbsp;g</strong> になりました。</p>
   <fieldset class="picker">
-    <legend>強調する種を選ぶ</legend>
+    <legend>強調する種</legend>
     {buttons}
   </fieldset>
   <div class="chart"><div class="tip" hidden></div></div>
@@ -115,8 +130,7 @@ def growth_block():
     </table></div>
   </details>
   <script type="application/json" id="growth-data">{json.dumps(payload, ensure_ascii=False)}</script>
-</div>
-"""
+</div>"""
 
 
 def pubs_block():
@@ -135,18 +149,100 @@ def pubs_block():
                 f'<span class="v">{e(p["venue"])}</span></li>')
         out.append(f"<h3>{y}年</h3><ol>{''.join(items)}</ol>")
     papers = "".join(
-        f'<li><span class="badge">{e(p["status"])}</span><span>{e(p["text"])}</span></li>'
+        f'<li><span class="st">{e(p["status"])}</span><span>{e(p["text"])}</span></li>'
         for p in DATA["papers"])
-    return "".join(out) + f'<h3>論文</h3><ul class="papers">{papers}</ul>'
+    return ('<div class="pubs"><p class="note">中学生の発表者は名前を出さず、「サンゴ研究部の部員」と書いています。</p>'
+            + "".join(out) + f'<h3>論文</h3><ul class="papers">{papers}</ul></div>')
+
+
+def people_block(lang="ja"):
+    en = lang == "en"
+    cards = []
+    for t in DATA["teachers"]:
+        links = "".join(
+            f'<li><a href="{e(l["url"])}">{e(l["label_en"] if en else l["label"])}</a></li>'
+            for l in t["links"])
+        name = (f'<h3 lang="en">{e(t["latin"])}</h3>' if en else
+                f'<h3>{e(t["name"])}<span class="latin" lang="en">{e(t["latin"])}</span></h3>')
+        cards.append(f"""<div class="person">
+  {name}
+  <p class="org">{e(t["org_en"] if en else t["org"])}</p>
+  <p class="role">{e(t["role_en"] if en else t["role"])}</p>
+  <p class="bio">{e(t["bio_en"] if en else t["bio"])}</p>
+  {f'<ul class="plinks">{links}</ul>' if links else ''}
+</div>""")
+    lead = ("The club and the lab work together as the Coral Research Division of the K-16 Center for Integrated Education Research, Tamagawa University Research Institute (established in 2025)."
+            if en else
+            "サンゴ研究部と柴田研究室は、玉川大学学術研究所 K-16一貫教育研究センターのサンゴ研究部門（2025年度発足）として連携しています。")
+    return f'<p class="note">{lead}</p>\n<div class="people">{"".join(cards)}</div>'
+
+
+def links_block(lang="ja"):
+    en = lang == "en"
+    groups = []
+    for g in DATA["links"]:
+        items = "".join(
+            f'<li><a href="{e(i["url"])}"><span>{e(i["label_en"] if en else i["label"])}</span>'
+            f'<span>{e(i["url"].split("://", 1)[1].rstrip("/"))}</span></a></li>'
+            for i in g["items"])
+        groups.append(f'<div><h3>{e(g["group_en"] if en else g["group"])}</h3><ul>{items}</ul></div>')
+    return f'<div class="linkset">{"".join(groups)}</div>'
 
 
 def news_block(detail):
     more = ('<p><a href="symposium.html">シンポジウムの詳しい案内（手元の版）</a></p>' if detail else
             "<p>日程と申込方法は、決まりしだいこのページでお知らせします。</p>")
-    return f"""<div class="notice">
+    return f"""<div class="news">
   <h3>第一回サンゴ研究シンポジウムを計画しています</h3>
   <p>中学生と大学生による研究の発表や、サンゴ養殖のノウハウなどを紹介する予定です。</p>
   {more}
+</div>"""
+
+
+RESEARCH = """<article class="theme" aria-labelledby="h-grow">
+  <div>
+    <h3 id="h-grow">育てて記録する</h3>
+    <p>部員は伊江島のサンゴを学園の水槽で育て、毎月 1 株ずつ写真を撮って重さを量っています。目標は、1年で重さを 5 倍にすることです。2025年2月から10月までの記録では、最もよく育った株は 8 か月で約 26 倍になりました。2026年には、どの大きさの断片がよく育つかも調べました。</p>
+    <h4>3D で形を記録する</h4>
+    <p>写真と重さだけでは、枝がどの向きにどれだけ伸びたかは分かりません。そこで大学生が、スマートフォンの LiDAR とアプリの Polycam で 1 株ずつ 3D モデルを作り、モデルの上で枝ごとの長さを測る方法を作りました。撮影は 1 株あたり 1〜2 分で、写真では重なって見える枝も、モデルを回せば数えられます。</p>
+    <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、第29回大会（2026年）2件</p>
+  </div>
+  <figure>
+    <div class="trio">
+      <figure><img src="img/model-04.jpg" alt="4月の 3D モデル。台座の上に短い枝が数本ある" width="900" height="770" loading="lazy"><figcaption>4月</figcaption></figure>
+      <figure><img src="img/model-06.jpg" alt="6月の 3D モデル。枝が伸びている" width="900" height="770" loading="lazy"><figcaption>6月</figcaption></figure>
+      <figure><img src="img/model-10.jpg" alt="10月の 3D モデル。枝がさらに伸びて広がっている" width="900" height="770" loading="lazy"><figcaption>10月</figcaption></figure>
+    </div>
+    <figcaption>同じ株を 3 回記録した 3D モデル（2026年）</figcaption>
+  </figure>
+</article>
+
+<article class="theme" aria-labelledby="h-identify">
+  <div>
+    <h3 id="h-identify">種を見分けて学ぶ</h3>
+    <p>サンゴは種類が多く、見分けるには経験が要ります。大学生は、写真からサンゴの種を推定し、その根拠を示しながら見分け方を学べるアプリを作りました。AI には、部員が伊江島で撮った写真と、公開されている写真のデータベース（Global Reef Record）を学ばせています。</p>
+    <p>アプリは写真の中のサンゴを囲んで示し、群体の形やポリプの数などの特徴を問うクイズを出します。中学生 5 名に試してもらったところ、使いやすさの尺度（SUS）の平均は 92.5 でした（一般的な目安は 68）。</p>
+    <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、台湾サンゴ礁国際会議 TISCR 2026</p>
+  </div>
+  <div class="pair">
+    <figure><img src="img/app-detect.jpg" alt="海中のサンゴの写真。AI が見つけたサンゴを赤い枠で囲んでいる" width="614" height="379" loading="lazy"><figcaption>AI がサンゴを見つけて囲んだ例</figcaption></figure>
+    <figure><img class="shot" src="img/app-input.png" alt="アプリの画面。調べたいサンゴの写真が表示されている" width="228" height="380" loading="lazy"><figcaption>アプリの画面</figcaption></figure>
+  </div>
+</article>
+
+<article class="theme" aria-labelledby="h-read">
+  <div>
+    <h3 id="h-read">論文を読んで伝える</h3>
+    <p>サンゴの論文や資料は専門的で、中学生には読みにくいものが多くあります。部員は生成 AI（NotebookLM）に沖縄県のサンゴ移植マニュアルを読み込ませ、その内容を短い解説動画にまとめました。</p>
+    <p>中学 2 年生の 2 クラスにサンゴについての 3 問に答えてもらうと、動画を見たクラスの正答率は約 87%、見なかったクラスは約 53% でした。2026年度は、さまざまな言語で書かれた論文を題材に続けています。</p>
+    <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、第29回大会（2026年）</p>
+  </div>
+  <figure><img src="img/video-frame.jpg" alt="解説動画の 1 場面。「サンゴ移植：希望と、その裏側」という題と、サンゴを植える手の絵" width="783" height="439" loading="lazy"><figcaption>生成 AI で作った解説動画の 1 場面</figcaption></figure>
+</article>
+
+<div class="dev">
+  <h3>開発中：AI に教えながら学ぶ</h3>
+  <p>人に教えようとすると、自分の理解の足りない所に気づくことがあります。大学生の卒業研究として、学ぶ人が AI に教えることでサンゴの理解を深める仕組みを試作しています。</p>
 </div>"""
 
 
@@ -155,92 +251,19 @@ def index_page(detail=False):
         "サンゴの共同研究｜玉川学園中学部サンゴ研究部 × 玉川大学 柴田研究室",
         "玉川学園中学部サンゴ研究部と玉川大学工学部 柴田研究室による、サンゴの育成と学びを支える共同研究の成果。",
     ) + header("index.html") + f"""<main id="main">
-<div class="intro"><div class="wrap">
+{hero("サンゴ研究部の水槽。台の上に多くのサンゴ片が並んで育っている")}<div class="intro"><div class="wrap intro-grid">
   <h1>中学部サンゴ研究部と<wbr>柴田研究室の<wbr>共同研究</h1>
-  <p class="lead">玉川学園中学部のサンゴ研究部は、沖縄県伊江島のサンゴを学園の水槽で育て、伊江島の海に植え戻す活動をしています。玉川大学工学部の柴田研究室は 2025年度からこの活動に加わり、AI や 3D の技術を使って、育成の記録とサンゴの学びを支える研究に部員と一緒に取り組んでいます。成果は日本サンゴ礁学会などで発表しています。</p>
-  {growth_block()}
+  <div>
+    <p class="lead">玉川学園中学部のサンゴ研究部は、沖縄県伊江島のサンゴを学園の水槽で育て、伊江島の海に植え戻す活動をしています。玉川大学工学部の柴田研究室は 2025年度からこの活動に加わり、AI や 3D の技術を使って、育成の記録とサンゴの学びを支える研究に部員と一緒に取り組んでいます。成果は日本サンゴ礁学会などで発表しています。</p>
+    <p class="photo-note">写真：サンゴ研究部の水槽</p>
+  </div>
 </div></div>
-
-<section id="research" aria-labelledby="h-research"><div class="wrap">
-  <h2 id="h-research">研究のテーマ</h2>
-  <article class="theme" aria-labelledby="h-grow">
-    <div>
-      <h3 id="h-grow">育てて記録する</h3>
-      <p>部員は伊江島のサンゴを学園の水槽で育て、毎月 1 株ずつ写真を撮って重さを量っています。目標は、1年で重さを 5 倍にすることです。2025年2月から10月までの記録では、最もよく育った株は 8 か月で約 26 倍になりました。2026年には、どの大きさの断片がよく育つかも調べました。</p>
-      <h4>3D で形を記録する</h4>
-      <p>写真と重さだけでは、枝がどの向きにどれだけ伸びたかは分かりません。そこで大学生が、スマートフォンの LiDAR とアプリの Polycam で 1 株ずつ 3D モデルを作り、モデルの上で枝ごとの長さを測る方法を作りました。撮影は 1 株あたり 1〜2 分で、写真では重なって見える枝も、モデルを回せば数えられます。</p>
-      <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、第29回大会（2026年）2件</p>
-    </div>
-    <div class="figs">
-      <figure><img class="photo" src="img/aquarium.jpg" alt="サンゴ研究部の水槽。台に並んだ多くのサンゴ片が育っている" width="1600" height="578" loading="lazy"><figcaption>サンゴ研究部の水槽</figcaption></figure>
-      <div class="figs figs-3" role="group" aria-label="同じ株の 3D モデル（2026年）">
-        <figure><img src="img/model-04.jpg" alt="4月の 3D モデル。台座の上に短い枝が数本ある" width="900" height="770" loading="lazy"><figcaption>4月</figcaption></figure>
-        <figure><img src="img/model-06.jpg" alt="6月の 3D モデル。枝が伸びている" width="900" height="770" loading="lazy"><figcaption>6月</figcaption></figure>
-        <figure><img src="img/model-10.jpg" alt="10月の 3D モデル。枝がさらに伸びて広がっている" width="900" height="770" loading="lazy"><figcaption>10月</figcaption></figure>
-      </div>
-      <p class="source" style="margin:0">同じ株を 3 回記録した 3D モデル（2026年）</p>
-    </div>
-  </article>
-
-  <article class="theme" aria-labelledby="h-identify">
-    <div>
-      <h3 id="h-identify">種を見分けて学ぶ</h3>
-      <p>サンゴは種類が多く、見分けるには経験が要ります。大学生は、写真からサンゴの種を推定し、その根拠を示しながら見分け方を学べるアプリを作りました。AI には、部員が伊江島で撮った写真と、公開されている写真のデータベース（Global Reef Record）を学ばせています。</p>
-      <p>アプリは写真の中のサンゴを囲んで示し、群体の形やポリプの数などの特徴を問うクイズを出します。中学生 5 名に試してもらったところ、使いやすさの尺度（SUS）の平均は 92.5 でした（一般的な目安は 68）。</p>
-      <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、台湾サンゴ礁国際会議 TISCR 2026</p>
-    </div>
-    <div class="figs figs-2">
-      <figure><img class="photo" src="img/app-detect.jpg" alt="海中のサンゴの写真。AI が見つけたサンゴを赤い枠で囲んでいる" width="614" height="379" loading="lazy"><figcaption>AI がサンゴを見つけて囲んだ例</figcaption></figure>
-      <figure><div class="phone"><img src="img/app-input.png" alt="アプリの画面。調べたいサンゴの写真が表示されている" width="228" height="380" loading="lazy"></div><figcaption>アプリの画面</figcaption></figure>
-    </div>
-  </article>
-
-  <article class="theme" aria-labelledby="h-read">
-    <div>
-      <h3 id="h-read">論文を読んで伝える</h3>
-      <p>サンゴの論文や資料は専門的で、中学生には読みにくいものが多くあります。部員は生成 AI（NotebookLM）に沖縄県のサンゴ移植マニュアルを読み込ませ、その内容を短い解説動画にまとめました。</p>
-      <p>中学 2 年生の 2 クラスにサンゴについての 3 問に答えてもらうと、動画を見たクラスの正答率は約 87%、見なかったクラスは約 53% でした。2026年度は、さまざまな言語で書かれた論文を題材に続けています。</p>
-      <p class="refs">発表：日本サンゴ礁学会 第28回大会（2025年）、第29回大会（2026年）</p>
-    </div>
-    <div class="figs">
-      <figure><img class="photo" src="img/video-frame.jpg" alt="解説動画の 1 場面。「サンゴ移植：希望と、その裏側」という題と、サンゴを植える手の絵" width="783" height="439" loading="lazy"><figcaption>生成 AI で作った解説動画の 1 場面</figcaption></figure>
-    </div>
-  </article>
-
-  <div class="dev">
-    <h3>開発中：AI に教えながら学ぶ</h3>
-    <p>人に教えようとすると、自分の理解の足りない所に気づくことがあります。大学生の卒業研究として、学ぶ人が AI に教えることでサンゴの理解を深める仕組みを試作しています。</p>
-  </div>
-</div></section>
-
-<section id="publications" class="pubs" aria-labelledby="h-pubs"><div class="wrap">
-  <h2 id="h-pubs">発表と論文</h2>
-  <p class="section-lead">中学生の発表者は名前を出さず、「サンゴ研究部の部員」と書いています。</p>
-  {pubs_block()}
-</div></section>
-
-<section id="team" aria-labelledby="h-team"><div class="wrap">
-  <h2 id="h-team">体制</h2>
-  <div class="team">
-    <div>
-      <h3>玉川学園中学部 サンゴ研究部</h3>
-      <p class="who">顧問：市川 信、ソン ケビン</p>
-      <p>伊江島のサンゴの育成と植え戻し、水槽での記録、学会での発表</p>
-    </div>
-    <div>
-      <h3>玉川大学 工学部 ソフトウェアサイエンス学科<br>サービス情報学研究室（柴田研究室）</h3>
-      <p class="who">講師：柴田 健一</p>
-      <p>AI や 3D を使った道具の開発と評価、学会での発表</p>
-    </div>
-  </div>
-  <p>両者は、玉川大学学術研究所 K-16一貫教育研究センターのサンゴ研究部門（2025年度発足）として連携しています。</p>
-</div></section>
-
-<section id="news" class="news" aria-labelledby="h-news"><div class="wrap">
-  <h2 id="h-news">お知らせ</h2>
-  {news_block(detail)}
-</div></section>
-</main>
+""" + section("growth", "育ちの記録", growth_block()) \
+        + section("research", "研究のテーマ", RESEARCH) \
+        + section("publications", "発表と論文", pubs_block()) \
+        + section("people", "教員", people_block(), tint=True) \
+        + section("links", "リンク", links_block()) \
+        + section("news", "お知らせ", news_block(detail)) + """</main>
 <script src="assets/chart.js" defer></script>
 """ + footer()
 
@@ -251,29 +274,25 @@ def en_page():
         f'<span class="a">{e(p["authors"]) if p.get("lang") == "en" else e(EN_AUTHORS.get(p["authors"], p["authors"]))}</span>'
         f'<span class="v">{e(p.get("venue_en") or EN_VENUES[p["venue"]])}</span></li>'
         for p in DATA["publications"])
+    work = """<div class="cols">
+  <div><h3>Growing and recording</h3><p>Club members weigh and photograph every fragment each month (162 fragments of five species in 2025). University students added smartphone LiDAR scans to measure branch growth in 3D.</p></div>
+  <div><h3>Learning to identify corals</h3><p>An AI-assisted app (SSD MobileNet V2) finds corals in a photo, quizzes learners on morphological features, and explains its reasoning. In a pilot with five junior high students, the mean SUS score was 92.5.</p></div>
+  <div><h3>Reading research papers</h3><p>Club members used generative AI to turn a coral transplantation manual into a short explainer video for their classmates.</p></div>
+  <div><h3>In development</h3><p>A learning-by-teaching system in which students deepen their understanding by teaching an AI.</p></div>
+</div>"""
+    pub_body = ('<div class="pubs"><p class="note">Titles of presentations given in Japanese are translated, and their authors are listed by family name. Junior high school student authors are not named.</p>'
+                f"<ol>{pubs}</ol></div>")
     return head("Coral research partnership | Tamagawa Gakuen Coral Research Club × Shibata Lab",
                 "A school–university coral research partnership at Tamagawa Gakuen and Tamagawa University.",
                 lang="en") + header("en.html", lang="en") + f"""<main id="main">
-<div class="intro"><div class="wrap">
+{hero("The Coral Research Club's aquarium, with many coral fragments growing on racks")}<div class="intro"><div class="wrap intro-grid">
   <h1>A school–university partnership for coral research</h1>
-  <p class="lead">The Coral Research Club at Tamagawa Gakuen Junior High School grows corals from Ie Island, Okinawa, in aquaria on campus and returns them to the sea. Since 2025, the Service Informatics Laboratory (Shibata Lab) at Tamagawa University has worked with the club on tools for recording coral growth and for learning about corals, using AI and 3D scanning.</p>
+  <div><p class="lead">The Coral Research Club at Tamagawa Gakuen Junior High School grows corals from Ie Island, Okinawa, in aquaria on campus and returns them to the sea. Since 2025, the Service Informatics Laboratory (Shibata Lab) at Tamagawa University has worked with the club on tools for recording coral growth and for learning about corals, using AI and 3D scanning.</p></div>
 </div></div>
-<section aria-labelledby="h-en-work"><div class="wrap">
-  <h2 id="h-en-work">What we work on</h2>
-  <div class="team">
-    <div><h3>Growing and recording</h3><p>Club members weigh and photograph every fragment each month (162 fragments of five species in 2025). University students added smartphone LiDAR scans to measure branch growth in 3D.</p></div>
-    <div><h3>Learning to identify corals</h3><p>An AI-assisted app (SSD MobileNet V2) finds corals in a photo, quizzes learners on morphological features, and explains its reasoning. In a pilot with five junior high students, the mean SUS score was 92.5.</p></div>
-    <div><h3>Reading research papers</h3><p>Club members used generative AI to turn a coral transplantation manual into a short explainer video for their classmates.</p></div>
-    <div><h3>In development</h3><p>A learning-by-teaching system in which students deepen their understanding by teaching an AI.</p></div>
-  </div>
-</div></section>
-<section class="pubs" aria-labelledby="h-en-pubs"><div class="wrap">
-  <h2 id="h-en-pubs">Presentations</h2>
-  <p class="section-lead">Titles of presentations given in Japanese are translated, and their authors are listed by family name. Junior high school student authors are not named.</p>
-  <ol>{pubs}</ol>
-</div></section>
-</main>
-""" + footer("en")
+""" + section("work", "What we work on", work) \
+        + section("presentations", "Presentations", pub_body) \
+        + section("people", "People", people_block("en"), tint=True) \
+        + section("links", "Links", links_block("en")) + "</main>\n" + footer("en")
 
 
 EN_TITLES = {

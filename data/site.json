@@ -3,15 +3,100 @@
   "updated": "2026-12-10",
   "growth": {
     "_source": "サンゴ研究部の部員による発表（日本サンゴ礁学会 第28回大会、2025年）のポスターの表。単位は g。",
-    "months": ["2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月"],
+    "months": [
+      "2月",
+      "3月",
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月",
+      "10月"
+    ],
     "count": 162,
     "default": "suginoki",
     "series": [
-      {"id": "shouga", "name": "ショウガサンゴ", "short": "ショウガ", "values": [9.68, 12.47, 13.28, 13.59, 14.91, 15.62, 16.08, 16.91, 18.39]},
-      {"id": "kushihada", "name": "クシハダミドリイシ", "short": "クシハダ", "values": [18.01, 21.43, 22.27, 22.54, 23.84, 25.20, 25.59, 29.22, 29.80]},
-      {"id": "oyayubi", "name": "オヤユビミドリイシ", "short": "オヤユビ", "values": [7.43, 9.81, 11.93, 14.46, 17.88, 21.73, 26.69, 34.01, 33.90]},
-      {"id": "suginoki", "name": "スギノキミドリイシ", "short": "スギノキ", "values": [2.22, 5.51, 7.14, 8.81, 13.01, 16.38, 23.87, 31.62, 35.98]},
-      {"id": "suge", "name": "スゲミドリイシ", "short": "スゲ", "values": [2.68, 5.27, 5.53, 6.10, 7.11, 7.67, 8.06, 8.82, 9.80]}
+      {
+        "id": "shouga",
+        "name": "ショウガサンゴ",
+        "short": "ショウガ",
+        "values": [
+          9.68,
+          12.47,
+          13.28,
+          13.59,
+          14.91,
+          15.62,
+          16.08,
+          16.91,
+          18.39
+        ]
+      },
+      {
+        "id": "kushihada",
+        "name": "クシハダミドリイシ",
+        "short": "クシハダ",
+        "values": [
+          18.01,
+          21.43,
+          22.27,
+          22.54,
+          23.84,
+          25.2,
+          25.59,
+          29.22,
+          29.8
+        ]
+      },
+      {
+        "id": "oyayubi",
+        "name": "オヤユビミドリイシ",
+        "short": "オヤユビ",
+        "values": [
+          7.43,
+          9.81,
+          11.93,
+          14.46,
+          17.88,
+          21.73,
+          26.69,
+          34.01,
+          33.9
+        ]
+      },
+      {
+        "id": "suginoki",
+        "name": "スギノキミドリイシ",
+        "short": "スギノキ",
+        "values": [
+          2.22,
+          5.51,
+          7.14,
+          8.81,
+          13.01,
+          16.38,
+          23.87,
+          31.62,
+          35.98
+        ]
+      },
+      {
+        "id": "suge",
+        "name": "スゲミドリイシ",
+        "short": "スゲ",
+        "values": [
+          2.68,
+          5.27,
+          5.53,
+          6.1,
+          7.11,
+          7.67,
+          8.06,
+          8.82,
+          9.8
+        ]
+      }
     ]
   },
   "publications": [
@@ -68,7 +153,98 @@
     }
   ],
   "papers": [
-    {"status": "投稿中", "text": "玉川大学学術研究所の紀要に、共同研究の論文 1 編を投稿しています。"},
-    {"status": "準備中", "text": "日本サンゴ礁学会誌に、中学生が筆頭著者の短報を準備しています。"}
+    {
+      "status": "投稿中",
+      "text": "玉川大学学術研究所の紀要に、共同研究の論文 1 編を投稿しています。"
+    },
+    {
+      "status": "準備中",
+      "text": "日本サンゴ礁学会誌に、中学生が筆頭著者の短報を準備しています。"
+    }
+  ],
+  "teachers": [
+    {
+      "name": "市川 信",
+      "latin": "Makoto Ichikawa",
+      "org": "玉川学園 Secondary Division（6-12年）教諭",
+      "role": "中学部 サンゴ研究部 顧問",
+      "bio": "日本サンゴ礁学会の第28回大会（2025年）と第29回大会（2026年）、台湾サンゴ礁国際会議（TISCR 2026）で、部員や大学生と共同で発表しました。",
+      "org_en": "Teacher, Secondary Division (Grades 6-12), Tamagawa Gakuen",
+      "role_en": "Advisor, Coral Research Club",
+      "bio_en": "Co-author of presentations at the 28th and 29th Meetings of the Japanese Coral Reef Society and TISCR 2026.",
+      "links": []
+    },
+    {
+      "name": "ソン ケビン",
+      "latin": "Kevin Song",
+      "org": "玉川学園 Secondary Division（6-12年）教諭",
+      "role": "中学部 サンゴ研究部 顧問",
+      "bio": "日本サンゴ礁学会の第29回大会（2026年）と台湾サンゴ礁国際会議（TISCR 2026）で、部員や大学生と共同で発表しました。",
+      "org_en": "Teacher, Secondary Division (Grades 6-12), Tamagawa Gakuen",
+      "role_en": "Advisor, Coral Research Club",
+      "bio_en": "Co-author of presentations at TISCR 2026 and the 29th Meeting of the Japanese Coral Reef Society.",
+      "links": []
+    },
+    {
+      "name": "柴田 健一",
+      "latin": "Kenichi Shibata",
+      "org": "玉川大学 工学部 ソフトウェアサイエンス学科 講師",
+      "role": "サービス情報学研究室（柴田研究室）",
+      "bio": "博士（情報学、静岡大学）。本人主権のパーソナルデータと、暮らしに溶け込む小さな AI を研究しています。この共同研究では、大学生と一緒に AI や 3D の道具を作り、評価しています。",
+      "org_en": "Lecturer, Department of Software Science, Faculty of Engineering, Tamagawa University",
+      "role_en": "Service Informatics Laboratory (Shibata Lab)",
+      "bio_en": "PhD in Informatics (Shizuoka University). Works on self-sovereign personal data and small AI that fits into everyday life. In this partnership, he develops and evaluates AI and 3D tools with university students.",
+      "links": [
+        {
+          "label": "研究室サイト",
+          "label_en": "Lab website",
+          "url": "https://brightwaltz.github.io/shibakenlab/"
+        },
+        {
+          "label": "研究ポートフォリオ",
+          "label_en": "Portfolio",
+          "url": "https://brightwaltz.github.io/portfolio/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "group": "玉川学園中学部 サンゴ研究部",
+      "group_en": "Tamagawa Gakuen Coral Research Club",
+      "items": [
+        {
+          "label": "公式サイト",
+          "label_en": "Website",
+          "url": "https://tamagawa-sango.mystrikingly.com/"
+        },
+        {
+          "label": "note",
+          "label_en": "note",
+          "url": "https://note.com/tamagawa_sango"
+        },
+        {
+          "label": "Instagram",
+          "label_en": "Instagram",
+          "url": "https://www.instagram.com/tamagawa.sango/"
+        }
+      ]
+    },
+    {
+      "group": "玉川大学 柴田研究室",
+      "group_en": "Shibata Lab, Tamagawa University",
+      "items": [
+        {
+          "label": "サービス情報学研究室（柴田研究室）",
+          "label_en": "Service Informatics Lab (Shibata Lab)",
+          "url": "https://brightwaltz.github.io/shibakenlab/"
+        },
+        {
+          "label": "柴田 健一 研究ポートフォリオ",
+          "label_en": "Kenichi Shibata — research portfolio",
+          "url": "https://brightwaltz.github.io/portfolio/"
+        }
+      ]
+    }
   ]
 }
