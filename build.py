@@ -4,11 +4,12 @@
 
 文言を直すときは、このファイルの中の本文か data/site.json を直して実行する。
 中学生の名前は書かない。シンポジウムのページには、公開してよいと決まった項目だけを data/site.json の symposium に入れる
-（2026-12-11 に主催・協力・日付（3/27）を承認。時刻・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
+（2026-12-11 に主催・協力・日付（3/27）を承認、2026-12-12 に協力へサービス情報学研究室を追加。時刻・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
 push の前に python3 -I ../tools/guard.py を流す。
 """
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -179,8 +180,21 @@ def new_tab(url, lang="ja", always=False):
 
 
 def units(text):
-    """空白で区切った語（「玉川大学学術研究所 サンゴ研究部門」など）を、途中で折り返さない塊にする。"""
-    return " ".join(f"<span class=unit>{e(w)}</span>" for w in text.split(" "))
+    """空白で区切った語（「玉川大学学術研究所 サンゴ研究部門」など）を、途中で折り返さない塊にする。
+    語の終わりの全角の括弧書き（「サービス情報学研究室（柴田研究室）」の「（柴田研究室）」）は、
+    空白を入れずに別の塊にする（狭い幅で括弧の中が割れないように。12/12）。"""
+    def word(w):
+        m = re.fullmatch(r"(.+?)(（[^（）]*）)", w)
+        parts = m.groups() if m else (w,)
+        return "".join(f"<span class=unit>{e(x)}</span>" for x in parts)
+    return " ".join(word(w) for w in text.split(" "))
+
+
+def dd_value(v):
+    """表の値。文字列は 1 行、リスト（協力に 2 つの組織を並べるときなど）は 1 項目ずつ改行する。"""
+    if isinstance(v, list):
+        return "<br>".join(units(x) for x in v)
+    return units(v)
 
 
 def people_block(lang="ja"):
@@ -236,7 +250,7 @@ def symposium_page():
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
 
     outline = '<dl class="dl">' + "".join(
-        f'<dt>{e(k)}</dt><dd>{units(v)}</dd>'
+        f'<dt>{e(k)}</dt><dd>{dd_value(v)}</dd>'
         for k, v in s["outline"]) + "</dl>"
     program = (lis(s["program"]) + '<p>発表は、日本サンゴ礁学会などで発表した研究がもとになります。'
                '<a href="index.html#publications">これまでの発表</a></p>')
