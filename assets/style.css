@@ -155,12 +155,10 @@ figcaption { font-size: 0.82rem; color: var(--ink2); margin-top: 0.45rem; line-h
 /* 発表 */
 .pubs h3 { font-size: 0.95rem; color: var(--ink2); font-weight: 600; margin: 2rem 0 0.2rem; font-variant-numeric: tabular-nums; }
 .pubs h3:first-of-type { margin-top: 0; }
-.pubs ol, .papers { list-style: none; padding: 0; margin: 0; }
+.pubs ol { list-style: none; padding: 0; margin: 0; }
 .pubs li { padding-block: 0.85rem; border-block-end: 1px solid var(--line); }
 .pubs .t { font-weight: 600; display: block; line-height: 1.65; }
 .pubs .a, .pubs .v { display: block; font-size: 0.9rem; color: var(--ink2); line-height: 1.65; }
-.papers li { padding-block: 0.7rem; border-block-end: 1px solid var(--line); display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; }
-.papers .st { font-size: 0.85rem; color: var(--ink2); }
 
 /* 教員 */
 .people { display: grid; gap: 2.25rem 3rem; grid-template-columns: minmax(0, 1fr); }
@@ -197,7 +195,8 @@ figcaption { font-size: 0.82rem; color: var(--ink2); margin-top: 0.45rem; line-h
 .dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.5rem; margin: 0 0 1.5rem; }
 .dl dt { color: var(--ink2); }
 .dl dd { margin: 0; }
-.dl .unit { display: inline-block; }
+/* 組織の名前を途中で折り返さない（build.py の units）。表の値と教員の肩書き */
+.unit { display: inline-block; }
 .sec-body > ul { margin: 0 0 1rem; padding-inline-start: 1.25em; }
 .button { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; padding: 0.65rem 1.25rem; font-weight: 600; }
 .button[aria-disabled="true"] { background: var(--line); color: var(--ink2); cursor: not-allowed; }

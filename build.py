@@ -163,11 +163,8 @@ def pubs_block():
                 f'<span class="a"{lang}>{e(p["authors"])}</span>'
                 f'<span class="v">{e(p["venue"])}</span></li>')
         out.append(f"<h3>{y}年</h3><ol>{''.join(items)}</ol>")
-    papers = "".join(
-        f'<li><span class="st">{e(p["status"])}</span><span>{e(p["text"])}</span></li>'
-        for p in DATA["papers"])
     return ('<div class="pubs"><p class="note">中学生の発表者は名前を出さず、「サンゴ研究部の部員」と書いています。</p>'
-            + "".join(out) + f'<h3>論文</h3><ul class="papers">{papers}</ul></div>')
+            + "".join(out) + '</div>')
 
 
 def new_tab(url, lang="ja", always=False):
@@ -179,6 +176,11 @@ def new_tab(url, lang="ja", always=False):
     note = " (opens in a new tab)" if lang == "en" else "（新しいタブで開きます）"
     return (' target="_blank" rel="noopener"',
             f'<span class="newtab" aria-hidden="true">↗</span><span class="vh">{note}</span>')
+
+
+def units(text):
+    """空白で区切った語（「玉川大学学術研究所 サンゴ研究部門」など）を、途中で折り返さない塊にする。"""
+    return " ".join(f"<span class=unit>{e(w)}</span>" for w in text.split(" "))
 
 
 def people_block(lang="ja"):
@@ -193,8 +195,9 @@ def people_block(lang="ja"):
                 f'<h3>{e(t["name"])}<span class="latin" lang="en">{e(t["latin"])}</span></h3>')
         cards.append(f"""<div class="person">
   {name}
-  <p class="org">{e(t["org_en"] if en else t["org"])}</p>
-  <p class="role">{e(t["role_en"] if en else t["role"])}</p>
+  <p class="org">{units(t["org_en"] if en else t["org"])}</p>
+  <p class="role">{units(t["role_en"] if en else t["role"])}</p>
+  <p class="role affil">{units(t["affil_en"] if en else t["affil"])}</p>
   <p class="bio">{e(t["bio_en"] if en else t["bio"])}</p>
   {f'<ul class="plinks">{links}</ul>' if links else ''}
 </div>""")
@@ -232,9 +235,8 @@ def symposium_page():
     def lis(xs):
         return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
 
-    # 空白で区切った語（「玉川大学学術研究所 サンゴ研究部門」など）は、途中で折り返さない
     outline = '<dl class="dl">' + "".join(
-        f'<dt>{e(k)}</dt><dd>{" ".join(f"<span class=unit>{e(w)}</span>" for w in v.split(" "))}</dd>'
+        f'<dt>{e(k)}</dt><dd>{units(v)}</dd>'
         for k, v in s["outline"]) + "</dl>"
     program = (lis(s["program"]) + '<p>発表は、日本サンゴ礁学会などで発表した研究がもとになります。'
                '<a href="index.html#publications">これまでの発表</a></p>')
@@ -315,7 +317,7 @@ def index_page():
 </div></div>
 """ + section("growth", "育ちの記録", growth_block()) \
         + section("research", "研究のテーマ", RESEARCH) \
-        + section("publications", "発表と論文", pubs_block()) \
+        + section("publications", "発表", pubs_block()) \
         + section("people", "教員", people_block(), tint=True) \
         + section("links", "リンク", links_block()) \
         + section("news", "お知らせ", news_block()) + """</main>

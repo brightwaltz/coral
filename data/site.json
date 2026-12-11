@@ -157,25 +157,17 @@
       "venue": "日本サンゴ礁学会 第28回大会（2025年11月、名護）"
     }
   ],
-  "papers": [
-    {
-      "status": "投稿中",
-      "text": "玉川大学学術研究所の紀要に、共同研究の論文 1 編を投稿しています。"
-    },
-    {
-      "status": "準備中",
-      "text": "日本サンゴ礁学会誌に、中学生が筆頭著者の短報を準備しています。"
-    }
-  ],
   "teachers": [
     {
       "name": "市川 信",
       "latin": "Makoto Ichikawa",
       "org": "玉川学園 Secondary Division（6-12年）教諭",
       "role": "中学部 サンゴ研究部 顧問",
+      "affil": "玉川大学学術研究所 サンゴ研究部門 兼任研究員",
       "bio": "日本サンゴ礁学会の第28回大会（2025年）と第29回大会（2026年）、台湾サンゴ礁国際会議（TISCR 2026）で、部員や大学生と共同で発表しました。",
       "org_en": "Teacher, Secondary Division (Grades 6-12), Tamagawa Gakuen",
       "role_en": "Advisor, Coral Research Club",
+      "affil_en": "Adjunct Researcher, Coral Research Division, Tamagawa University Research Institute",
       "bio_en": "Co-author of presentations at the 28th and 29th Meetings of the Japanese Coral Reef Society and TISCR 2026.",
       "links": []
     },
@@ -184,9 +176,11 @@
       "latin": "Kevin Song",
       "org": "玉川学園 Secondary Division（6-12年）教諭",
       "role": "中学部 サンゴ研究部 顧問",
+      "affil": "玉川大学学術研究所 サンゴ研究部門 兼任研究員",
       "bio": "日本サンゴ礁学会の第29回大会（2026年）と台湾サンゴ礁国際会議（TISCR 2026）で、部員や大学生と共同で発表しました。",
       "org_en": "Teacher, Secondary Division (Grades 6-12), Tamagawa Gakuen",
       "role_en": "Advisor, Coral Research Club",
+      "affil_en": "Adjunct Researcher, Coral Research Division, Tamagawa University Research Institute",
       "bio_en": "Co-author of presentations at TISCR 2026 and the 29th Meeting of the Japanese Coral Reef Society.",
       "links": []
     },
@@ -195,9 +189,11 @@
       "latin": "Kenichi Shibata",
       "org": "玉川大学 工学部 ソフトウェアサイエンス学科 講師",
       "role": "サービス情報学研究室（柴田研究室）",
+      "affil": "玉川大学学術研究所 サンゴ研究部門 兼担",
       "bio": "博士（情報学、静岡大学）。本人主権のパーソナルデータと、暮らしに溶け込む小さな AI を研究しています。この共同研究では、大学生と一緒に AI や 3D の道具を作り、評価しています。",
       "org_en": "Lecturer, Department of Software Science, Faculty of Engineering, Tamagawa University",
       "role_en": "Service Informatics Laboratory (Shibata Lab)",
+      "affil_en": "Concurrent appointment, Coral Research Division, Tamagawa University Research Institute",
       "bio_en": "PhD in Informatics (Shizuoka University). Works on self-sovereign personal data and small AI that fits into everyday life. In this partnership, he develops and evaluates AI and 3D tools with university students.",
       "links": [
         {
