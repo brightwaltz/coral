@@ -4,7 +4,7 @@
 
 文言を直すときは、このファイルの中の本文か data/site.json を直して実行する。
 中学生の名前は書かない。シンポジウムのページには、公開してよいと決まった項目だけを data/site.json の symposium に入れる
-（主催は 2026-12-11 に承認。日時・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
+（2026-12-11 に主催・協力・日付（3/27）を承認。時刻・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
 push の前に python3 -I ../tools/guard.py を流す。
 """
 import html
@@ -81,7 +81,7 @@ def footer(lang="ja"):
     if lang == "en":
         return f"""<footer class="site-footer"><div class="wrap">
 <p>Tamagawa Gakuen Junior High School Coral Research Club / Service Informatics Laboratory (Shibata Lab), Faculty of Engineering, Tamagawa University</p>
-<p>Prototype (December 2026). Content and layout may change. Updated {DATA['updated']}</p>
+<p>Content and layout may change. Updated {DATA['updated']}</p>
 </div></footer>
 </body>
 </html>
@@ -89,7 +89,7 @@ def footer(lang="ja"):
     return f"""<footer class="site-footer"><div class="wrap">
 <p>玉川学園中学部 サンゴ研究部 ／ 玉川大学 工学部 ソフトウェアサイエンス学科 サービス情報学研究室（柴田研究室）</p>
 <p>お問い合わせは<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a>から。</p>
-<p>試作版です（2026年12月）。内容と見た目は変わることがあります。更新 {DATA['updated']}</p>
+<p>内容と見た目は変わることがあります。更新 {DATA['updated']}</p>
 </div></footer>
 </body>
 </html>
@@ -170,9 +170,11 @@ def pubs_block():
             + "".join(out) + f'<h3>論文</h3><ul class="papers">{papers}</ul></div>')
 
 
-def new_tab(url, lang="ja"):
-    """open_in_new_tab にある URL なら、新しいタブで開く属性と、そのことを知らせる印を返す（WCAG 技法 G201）。"""
-    if url not in DATA.get("open_in_new_tab", []):
+def new_tab(url, lang="ja", always=False):
+    """新しいタブで開く属性と、そのことを知らせる印を返す（WCAG 技法 G201）。
+
+    always（「リンク」の節。12/11 の先生の指示で全部）か、open_in_new_tab にある URL のとき。それ以外は空。"""
+    if not always and url not in DATA.get("open_in_new_tab", []):
         return "", ""
     note = " (opens in a new tab)" if lang == "en" else "（新しいタブで開きます）"
     return (' target="_blank" rel="noopener"',
@@ -208,7 +210,7 @@ def links_block(lang="ja"):
     for g in DATA["links"]:
         items = []
         for i in g["items"]:
-            attrs, mark = new_tab(i["url"], lang)
+            attrs, mark = new_tab(i["url"], lang, always=True)
             host = i["url"].split("://", 1)[1].rstrip("/")
             items.append(f'<li><a href="{e(i["url"])}"{attrs}><span>{e(i["label_en"] if en else i["label"])}{mark}</span>'
                          f'<span>{e(host)}</span></a></li>')
@@ -218,7 +220,7 @@ def links_block(lang="ja"):
 
 def news_block():
     return """<div class="news">
-  <h3>第一回サンゴ研究シンポジウムを開きます（2027年3月予定）</h3>
+  <h3>第一回サンゴ研究シンポジウムを開きます（2027年3月27日）</h3>
   <p>中学生と大学生による研究の発表や、サンゴ養殖のノウハウなどを紹介する予定です。</p>
   <p><a href="symposium.html">シンポジウムの案内（開催の予定・内容・申し込み）</a></p>
 </div>"""
@@ -238,7 +240,7 @@ def symposium_page():
                '<a href="index.html#publications">これまでの発表</a></p>')
     apply = f'<p>{e(s["apply"])}</p>\n<p>お問い合わせ：<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a></p>'
     return head(f'{s["title"]}「{s["subtitle"]}」｜サンゴの共同研究',
-                f'{s["title"]}「{s["subtitle"]}」（2027年3月予定）の案内。') + header("symposium.html") + f"""<main id="main">
+                f'{s["title"]}「{s["subtitle"]}」（2027年3月27日、玉川大学）の案内。') + header("symposium.html") + f"""<main id="main">
 <div class="intro"><div class="wrap intro-grid">
   <div>
     <h1>第一回<wbr>サンゴ研究<wbr>シンポジウム</h1>
