@@ -1,9 +1,11 @@
 """サイトの HTML を data/site.json から書き出す（標準ライブラリだけ）。
 
-    python3 -I build.py    index.html と en.html をこのディレクトリに書く
+    python3 -I build.py    index.html・en.html・symposium.html をこのディレクトリに書く
 
 文言を直すときは、このファイルの中の本文か data/site.json を直して実行する。
-中学生の名前は書かない。公開する版にシンポジウムの日時・会場・主催は入れない（主催の承認と日程の確定まで）。
+中学生の名前は書かない。シンポジウムのページには、公開してよいと決まった項目だけを data/site.json の symposium に入れる
+（主催は 2026-12-11 に承認。日時・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
+push の前に python3 -I ../tools/guard.py を流す。
 """
 import html
 import json
@@ -13,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = json.loads((HERE / "data" / "site.json").read_text(encoding="utf-8"))
 LAB_URL = "https://brightwaltz.github.io/shibakenlab/"
+CONTACT_URL = "https://brightwaltz.github.io/contact/"
 FONTS = ("https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700"
          "&family=Noto+Sans+JP:wght@400;600;700&display=swap")
 
@@ -85,7 +88,7 @@ def footer(lang="ja"):
 """
     return f"""<footer class="site-footer"><div class="wrap">
 <p>玉川学園中学部 サンゴ研究部 ／ 玉川大学 工学部 ソフトウェアサイエンス学科 サービス情報学研究室（柴田研究室）</p>
-<p>お問い合わせは<a href="{LAB_URL}">柴田研究室のサイト</a>から。</p>
+<p>お問い合わせは<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a>から。</p>
 <p>試作版です（2026年12月）。内容と見た目は変わることがあります。更新 {DATA['updated']}</p>
 </div></footer>
 </body>
@@ -213,14 +216,40 @@ def links_block(lang="ja"):
     return f'<div class="linkset">{"".join(groups)}</div>'
 
 
-def news_block(detail):
-    more = ('<p><a href="symposium.html">シンポジウムの詳しい案内（手元の版）</a></p>' if detail else
-            "<p>日程と申込方法は、決まりしだいこのページでお知らせします。</p>")
-    return f"""<div class="news">
-  <h3>第一回サンゴ研究シンポジウムを計画しています</h3>
+def news_block():
+    return """<div class="news">
+  <h3>第一回サンゴ研究シンポジウムを開きます（2027年3月予定）</h3>
   <p>中学生と大学生による研究の発表や、サンゴ養殖のノウハウなどを紹介する予定です。</p>
-  {more}
+  <p><a href="symposium.html">シンポジウムの案内（開催の予定・内容・申し込み）</a></p>
 </div>"""
+
+
+def symposium_page():
+    s = DATA["symposium"]
+
+    def lis(xs):
+        return "<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
+
+    # 空白で区切った語（「玉川大学学術研究所 サンゴ研究部門」など）は、途中で折り返さない
+    outline = '<dl class="dl">' + "".join(
+        f'<dt>{e(k)}</dt><dd>{" ".join(f"<span class=unit>{e(w)}</span>" for w in v.split(" "))}</dd>'
+        for k, v in s["outline"]) + "</dl>"
+    program = (lis(s["program"]) + '<p>発表は、日本サンゴ礁学会などで発表した研究がもとになります。'
+               '<a href="index.html#publications">これまでの発表</a></p>')
+    apply = f'<p>{e(s["apply"])}</p>\n<p>お問い合わせ：<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a></p>'
+    return head(f'{s["title"]}「{s["subtitle"]}」｜サンゴの共同研究',
+                f'{s["title"]}「{s["subtitle"]}」（2027年3月予定）の案内。') + header("symposium.html") + f"""<main id="main">
+<div class="intro"><div class="wrap intro-grid">
+  <div>
+    <h1>第一回<wbr>サンゴ研究<wbr>シンポジウム</h1>
+    <p class="subtitle">{e(s["subtitle"])}</p>
+  </div>
+  <div>
+    <p class="lead">{e(s["lead"])}</p>
+  </div>
+</div></div>
+""" + section("outline", "開催の予定", outline) + section("program", "内容", program, tint=True) \
+        + section("aims", "ねらい", lis(s["aims"])) + section("apply", "申し込み", apply, tint=True) + "</main>\n" + footer()
 
 
 RESEARCH = """<article class="theme" aria-labelledby="h-grow">
@@ -270,7 +299,7 @@ RESEARCH = """<article class="theme" aria-labelledby="h-grow">
 </div>"""
 
 
-def index_page(detail=False):
+def index_page():
     return head(
         "サンゴの共同研究｜玉川学園中学部サンゴ研究部 × 玉川大学 柴田研究室",
         "玉川学園中学部サンゴ研究部と玉川大学工学部 柴田研究室による、サンゴの育成と学びを支える共同研究の成果。",
@@ -287,7 +316,7 @@ def index_page(detail=False):
         + section("publications", "発表と論文", pubs_block()) \
         + section("people", "教員", people_block(), tint=True) \
         + section("links", "リンク", links_block()) \
-        + section("news", "お知らせ", news_block(detail)) + """</main>
+        + section("news", "お知らせ", news_block()) + """</main>
 <script src="assets/chart.js" defer></script>
 """ + footer()
 
@@ -343,7 +372,8 @@ EN_VENUES = {
 def main():
     (HERE / "index.html").write_text(index_page(), encoding="utf-8")
     (HERE / "en.html").write_text(en_page(), encoding="utf-8")
-    print("公開する版: index.html, en.html")
+    (HERE / "symposium.html").write_text(symposium_page(), encoding="utf-8")
+    print("公開する版: index.html, en.html, symposium.html")
 
 
 if __name__ == "__main__":
