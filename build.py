@@ -4,7 +4,7 @@
 
 文言を直すときは、このファイルの中の本文か data/site.json を直して実行する。
 中学生の名前は書かない。シンポジウムのページには、公開してよいと決まった項目だけを data/site.json の symposium に入れる
-（2026-12-11 に主催・協力・日付（3/27）を承認、2026-12-12 に協力へサービス情報学研究室を追加。時刻・教室・講師・発表者・申込フォームは、それぞれ決まってから足す）。
+（2026-12-11 に主催・協力・日付（3/27）を承認、2026-12-12 に協力へサービス情報学研究室を追加、2026-12-14 に申込フォームを追加。時刻・教室・講師・発表者は、それぞれ決まってから足す）。
 push の前に python3 -I ../tools/guard.py を流す。
 """
 import html
@@ -254,7 +254,9 @@ def symposium_page():
         for k, v in s["outline"]) + "</dl>"
     program = (lis(s["program"]) + '<p>発表は、日本サンゴ礁学会などで発表した研究がもとになります。'
                '<a href="index.html#publications">これまでの発表</a></p>')
-    apply = f'<p>{e(s["apply"])}</p>\n<p>お問い合わせ：<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a></p>'
+    apply = (f'<p>{e(s["apply"])}</p>\n'
+             f'<p><a href="{e(s["apply_form"])}">参加申込フォーム（Google フォーム）</a></p>\n'
+             f'<p>お問い合わせ：<a href="{CONTACT_URL}">柴田研究室の問い合わせ窓口</a></p>')
     return head(f'{s["title"]}「{s["subtitle"]}」｜サンゴの共同研究',
                 f'{s["title"]}「{s["subtitle"]}」（2027年3月27日、玉川大学）の案内。') + header("symposium.html") + f"""<main id="main">
 <div class="intro"><div class="wrap intro-grid">
